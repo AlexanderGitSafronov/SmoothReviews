@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google 5-Star Reviews - 5-Stars Reviews Service</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="cart.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="shortcut icon"
+      href="./assets/images/logo.png"
+      type="image/x-icon"
+    />
+    <style>
+      /* Дополнительные стили для страницы товара */
+      .product-page-main {
+        min-height: 100vh;
+        padding: 140px 0 100px;
+        position: relative;
+      }
+
+      .product-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: start;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .product-left {
+        text-align: left;
+      }
+
+      .product-title {
+        background: linear-gradient(45deg, #4285f4, #9c27b0);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientText 3s ease infinite;
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 40px;
+        text-align: center;
+        filter: drop-shadow(0 0 20px rgba(156, 39, 176, 0.5));
+      }
+
+      .product-subtitle {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 40px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .price-options {
+        margin-bottom: 40px;
+      }
+
+      .price-option {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .price-option::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.1),
+          rgba(118, 75, 162, 0.1)
+        );
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .price-option:hover::before {
+        opacity: 1;
+      }
+
+      .price-option.active {
+        border-color: rgba(102, 126, 234, 0.5);
+        background: rgba(102, 126, 234, 0.1);
+      }
+
+      .price-option:hover {
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .price-option-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .price-option-info h4 {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 5px;
+      }
+
+      .price-option-info p {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin: 0;
+      }
+
+      .price-option-price {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .form-section {
+        margin-bottom: 40px;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-group label {
+        display: block;
+        color: #fff;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 1rem;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        padding: 12px 15px;
+        color: #fff;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+      }
+
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: rgba(102, 126, 234, 0.5);
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 15px rgba(102, 126, 234, 0.2);
+      }
+
+      .form-note {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 5px;
+      }
+
+      .product-right {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .product-visual {
+        width: 100%;
+        max-width: 500px;
+        height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .number-5 {
+        font-size: 20rem;
+        font-weight: 900;
+        background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientText 3s ease infinite;
+        filter: drop-shadow(0 0 40px rgba(102, 126, 234, 0.5))
+          drop-shadow(0 0 80px rgba(118, 75, 162, 0.3));
+        text-shadow: 0 0 100px rgba(240, 147, 251, 0.4);
+        line-height: 1;
+        position: relative;
+      }
+
+      .number-5::before {
+        content: "5";
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientText 3s ease infinite;
+        filter: blur(20px);
+        z-index: -1;
+        opacity: 0.7;
+      }
+
+      .add-to-cart-btn {
+        width: 100%;
+        background: linear-gradient(45deg, #4285f4, #1976d2);
+        color: white;
+        border: none;
+        padding: 18px 30px;
+        border-radius: 25px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(66, 133, 244, 0.4);
+        margin-top: 20px;
+      }
+
+      .add-to-cart-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: all 0.5s ease;
+      }
+
+      .add-to-cart-btn:hover::before {
+        left: 100%;
+      }
+
+      .add-to-cart-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(66, 133, 244, 0.5);
+        background: linear-gradient(45deg, #5a95f5, #1e88e5);
+      }
+
+      .add-to-cart-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .product-content {
+          grid-template-columns: 1fr;
+          gap: 40px;
+          text-align: center;
+        }
+
+        .product-title {
+          font-size: 2.5rem;
+        }
+
+        .product-subtitle {
+          font-size: 2rem;
+        }
+
+        .number-5 {
+          font-size: 15rem;
+        }
+
+        .product-visual {
+          height: 400px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .product-title {
+          font-size: 2rem;
+        }
+
+        .product-subtitle {
+          font-size: 1.5rem;
+        }
+
+        .number-5 {
+          font-size: 12rem;
+        }
+
+        .product-visual {
+          height: 300px;
+        }
+
+        .price-option {
+          padding: 15px;
+        }
+
+        .price-option-content {
+          flex-direction: column;
+          gap: 10px;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <nav class="nav">
+        <div class="nav-logo">
+          <a href="/"><img src="./assets/images/logo.png" alt="Logo" /></a>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+          <li><a href="./about.html">About Us</a></li>
+        </ul>
+        <div class="nav-right">
+          <div class="nav-cart" id="cartToggle">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="40"
+              height="40"
+              fill="none"
+              viewBox="0 0 40 40"
+              class="Cart_cart__open-icon___0nCO stroke--white"
+            >
+              <path
+                d="M25.48 15.237H14.52c-.967 0-1.752.785-1.752 1.754v10.056c0 .968.785 1.753 1.753 1.753h10.958c.969 0 1.754-.785 1.754-1.753V16.99c0-.969-.785-1.754-1.754-1.754"
+              ></path>
+              <path
+                d="M22.209 11.853c.494.509.879 1.486.928 3.414-.547.008-.914.004-1.427 0-.421-.003-.94-.008-1.739-.008s-1.176.005-1.481.008c-.41.005-.69.008-1.685-.003.05-1.925.435-2.902.928-3.41.518-.534 1.252-.654 2.238-.654s1.72.12 2.238.653"
+              ></path>
+            </svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </div>
+          <div class="nav-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Product Content -->
+    <main class="product-page-main">
+      <div class="container">
+        <div class="product-title" id="productTitle">5-Star Reviews</div>
+
+        <div class="product-content">
+          <div class="product-left">
+            <h2 class="product-subtitle">Choose who will write the review:</h2>
+
+            <div class="price-options">
+              <div
+                class="price-option active"
+                data-option="you-write"
+                data-price="450"
+              >
+                <div class="price-option-content">
+                  <div class="price-option-info">
+                    <h4>YOU write the review</h4>
+                    <p>*You write your own review and we post it</p>
+                  </div>
+                  <div class="price-option-price">А$450</div>
+                </div>
+              </div>
+
+              <div class="price-option" data-option="we-write" data-price="500">
+                <div class="price-option-content">
+                  <div class="price-option-info">
+                    <h4>WE write the review</h4>
+                    <p>
+                      *Our experts write the review for you, specifically for
+                      your business and industry type
+                    </p>
+                  </div>
+                  <div class="price-option-price">А$500</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-group">
+                <label for="googleMapsLink"
+                  >Google Maps Location Link for reviews *</label
+                >
+                <input
+                  type="url"
+                  id="googleMapsLink"
+                  placeholder="https://maps.google.com/..."
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="businessName"
+                  >Business Name (Exactly as on your Google My Business Profile)
+                  *</label
+                >
+                <input
+                  type="text"
+                  id="businessName"
+                  placeholder="Enter your business name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="reviewText">Review text:</label>
+                <textarea
+                  id="reviewText"
+                  rows="6"
+                  placeholder="Enter your review text here..."
+                ></textarea>
+                <p class="form-note">
+                  *This field will update automatically once you confirm your
+                  text
+                </p>
+              </div>
+            </div>
+
+            <button class="add-to-cart-btn" id="addToCartBtn">
+              Add to cart
+            </button>
+          </div>
+
+          <div class="product-right">
+            <div class="product-visual">
+              <div class="number-5">5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="cart.js"></script>
+    <script>
+      // Product page functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        // Get product data from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get("id") || "1";
+
+        // Product data
+        const products = {
+          1: {
+            name: "Google 5-Star Reviews",
+            title: "5-Star Reviews",
+            options: [
+              {
+                type: "you-write",
+                name: "YOU write the review",
+                description: "*You write your own review and we post it",
+                price: 450,
+              },
+              {
+                type: "we-write",
+                name: "WE write the review",
+                description:
+                  "*Our experts write the review for you, specifically for your business and industry type",
+                price: 500,
+              },
+            ],
+          },
+          2: {
+            name: "Remove Negative Reviews",
+            title: "Remove Negative Reviews",
+            options: [
+              {
+                type: "standard",
+                name: "Remove Negative Reviews",
+                description:
+                  "*Professional removal of negative reviews from your business profile",
+                price: 6000,
+              },
+            ],
+          },
+          3: {
+            name: "1-Star Reviews For Competitors",
+            title: "1-Star Reviews",
+            options: [
+              {
+                type: "competitor",
+                name: "1-Star Reviews For Competitors",
+                description:
+                  "*Strategic negative reviews for competitor businesses",
+                price: 450,
+              },
+            ],
+          },
+          4: {
+            name: "Delete Google Business",
+            title: "Delete Business",
+            options: [
+              {
+                type: "delete",
+                name: "Delete Google Business",
+                description: "*Complete removal of Google Business listings",
+                price: 6000,
+              },
+            ],
+          },
+          5: {
+            name: "Trustpilot 5-Star Reviews",
+            title: "5-Star Reviews",
+            options: [
+              {
+                type: "trustpilot",
+                name: "Trustpilot 5-Star Reviews",
+                description: "*High-quality reviews on Trustpilot platform",
+                price: 450,
+              },
+            ],
+          },
+        };
+
+        const product = products[productId];
+        if (!product) {
+          window.location.href = "/";
+          return;
+        }
+
+        // Update page title and content
+        document.title = `${product.name} - 5-Stars Reviews Service`;
+        document.getElementById("productTitle").textContent = product.title;
+
+        // Render price options
+        const optionsContainer = document.querySelector(".price-options");
+        if (product.options.length === 1) {
+          // Single option - hide options UI and show form directly
+          optionsContainer.style.display = "none";
+          document.querySelector(".product-subtitle").textContent =
+            product.name;
+          selectedOption = product.options[0];
+          selectedPrice = product.options[0].price;
+        } else {
+          // Multiple options - render all
+          optionsContainer.innerHTML = "";
+          product.options.forEach((option, index) => {
+            const optionEl = document.createElement("div");
+            optionEl.className = `price-option ${index === 0 ? "active" : ""}`;
+            optionEl.setAttribute("data-option", option.type);
+            optionEl.setAttribute("data-price", option.price);
+            optionEl.innerHTML = `
+                        <div class="price-option-content">
+                            <div class="price-option-info">
+                                <h4>${option.name}</h4>
+                                <p>${option.description}</p>
+                            </div>
+                            <div class="price-option-price">А$${option.price}</div>
+                        </div>
+                    `;
+            optionsContainer.appendChild(optionEl);
+          });
+        }
+
+        // Option selection logic
+        let selectedOption = product.options[0];
+        let selectedPrice = product.options[0].price;
+
+        document.querySelectorAll(".price-option").forEach((option) => {
+          option.addEventListener("click", function () {
+            document
+              .querySelectorAll(".price-option")
+              .forEach((opt) => opt.classList.remove("active"));
+            this.classList.add("active");
+
+            const optionType = this.getAttribute("data-option");
+            selectedPrice = parseInt(this.getAttribute("data-price"));
+            selectedOption = product.options.find(
+              (opt) => opt.type === optionType
+            );
+          });
+        });
+
+        // Form handling for Google Reviews
+        const reviewTextGroup = document.querySelector(
+          ".form-group:has(#reviewText)"
+        );
+        if (productId !== "1") {
+          reviewTextGroup.style.display = "none";
+        }
+
+        // Add to cart functionality
+        document
+          .getElementById("addToCartBtn")
+          .addEventListener("click", function () {
+            const googleMapsLink =
+              document.getElementById("googleMapsLink").value;
+            const businessName = document.getElementById("businessName").value;
+            const reviewText = document.getElementById("reviewText").value;
+
+            // Validation
+            if (!googleMapsLink.trim()) {
+              alert("Please enter Google Maps Location Link");
+              return;
+            }
+
+            if (!businessName.trim()) {
+              alert("Please enter Business Name");
+              return;
+            }
+
+            if (productId === "1" && !reviewText.trim()) {
+              alert("Please enter Review text");
+              return;
+            }
+
+            // Save form data
+            const formData = {
+              googleMapsLink: googleMapsLink,
+              businessName: businessName,
+              reviewText: reviewText,
+            };
+
+            localStorage.setItem("reviewText", reviewText);
+            sessionStorage.setItem("productFormData", JSON.stringify(formData));
+
+            // Add to cart
+            if (window.globalCart) {
+              const productName =
+                productId === "1"
+                  ? `${product.name} - ${
+                      selectedOption.name.includes("YOU")
+                        ? "YOU write"
+                        : "WE write"
+                    }`
+                  : product.name;
+
+              window.globalCart.addToCart(
+                productId,
+                productName,
+                selectedPrice
+              );
+
+              // Redirect to cart page after a short delay
+              setTimeout(() => {
+                window.location.href = "./cart.html";
+              }, 1000);
+            } else {
+              alert("Cart system not available");
+            }
+          });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+{
+    "name": "Smooth Reviews - Professional 5-Star Review Services",
+    "short_name": "Smooth Reviews",
+    "description": "Get authentic 5-star Google reviews in minutes! Professional review services for Google Maps, Trustpilot, Instagram followers & likes. Boost your business reputation with real reviews from $7.99 AUD.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#4285f4",
+    "orientation": "portrait-primary",
+    "categories": ["business", "productivity"],
+    "lang": "en-AU",
+    "scope": "/",
+    "icons": [
+      {
+        "src": "./assets/images/logo.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "any maskable"
+      },
+      {
+        "src": "./assets/images/logo.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "any maskable"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "./assets/images/logo.png",
+        "sizes": "1280x720",
+        "type": "image/png",
+        "form_factor": "wide"
+      },
+      {
+        "src": "./assets/images/logo.png",
+        "sizes": "750x1334",
+        "type": "image/png",
+        "form_factor": "narrow"
+      }
+    ]
+  }

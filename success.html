@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - ReputationForce</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: #000;
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .success-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 700px;
+            width: 90%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .success-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            border-radius: 30px 30px 0 0;
+        }
+
+        .success-container::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+        }
+
+        .success-icon::after {
+            content: '✓';
+            color: white;
+            font-size: 50px;
+            font-weight: bold;
+        }
+
+        .success-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(45deg, #4CAF50, #45a049, #66bb6a);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientText 3s ease infinite;
+            filter: drop-shadow(0 0 20px rgba(76, 175, 80, 0.8));
+        }
+
+        @keyframes gradientText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .success-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .payment-details {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+
+        .payment-details h3 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            margin-top: 15px;
+            padding-top: 20px;
+            border-top: 2px solid #4CAF50;
+        }
+
+        .detail-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .next-steps {
+            background: rgba(76, 175, 80, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .next-steps h3 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .next-steps p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.7;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #5a6fd8, #6b4397);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .session-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 243, 205, 0.1);
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Status indicator */
+        .processing-status {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+
+        .processing-status h4 {
+            color: #FFC107;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .processing-status p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #4CAF50;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid #4CAF50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .success-container {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+            
+            .success-title {
+                font-size: 2.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .success-container {
+                padding: 30px 20px;
+            }
+            
+            .success-title {
+                font-size: 2rem;
+            }
+            
+            .success-subtitle {
+                font-size: 1rem;
+            }
+            
+            .payment-details {
+                padding: 20px;
+            }
+        }
+
+        .animation-checkmark {
+            animation: checkmark 0.8s ease-in-out;
+        }
+
+        @keyframes checkmark {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        /* Floating particles animation */
+        .success-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="grad1" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:rgba(76,175,80,0.3);stop-opacity:1" /><stop offset="100%" style="stop-color:rgba(76,175,80,0);stop-opacity:0" /></radialGradient></defs><circle cx="20" cy="20" r="1" fill="url(%23grad1)"><animate attributeName="cy" values="20;80;20" dur="4s" repeatCount="indefinite"/></circle><circle cx="80" cy="40" r="1.5" fill="url(%23grad1)"><animate attributeName="cy" values="40;10;40" dur="6s" repeatCount="indefinite"/></circle><circle cx="60" cy="80" r="1" fill="url(%23grad1)"><animate attributeName="cy" values="80;20;80" dur="8s" repeatCount="indefinite"/></circle></svg>') repeat;
+            animation: float 15s linear infinite;
+            pointer-events: none;
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon animation-checkmark"></div>
+        
+        <h1 class="success-title">Payment Successful!</h1>
+        <p class="success-subtitle">
+            Thank you for your purchase. Your payment has been processed successfully.
+        </p>
+
+        <div class="payment-details">
+            <h3>Payment Details</h3>
+            <div class="detail-row">
+                <span class="detail-label">Transaction ID:</span>
+                <span class="detail-value" id="sessionId">Loading...</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Date:</span>
+                <span class="detail-value" id="paymentDate">Loading...</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Status:</span>
+                <span class="detail-value" style="color: #4CAF50;">✓ Completed</span>
+            </div>
+        </div>
+
+        <!-- НОВЫЙ БЛОК: Статус обработки заказа -->
+        <div class="processing-status" id="processingStatus">
+            <h4>
+                <span class="loading-spinner" id="loadingSpinner"></span>
+                Processing Order...
+            </h4>
+            <p id="statusMessage">Sending order details to our team...</p>
+        </div>
+
+        <div class="next-steps">
+            <h3>What's Next?</h3>
+            <p>
+                Our team will start working on your order within 24 hours. 
+                You will receive a confirmation email with detailed instructions 
+                and project timeline shortly.
+            </p>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/" class="btn btn-primary">Return to Home</a>
+            <a href="mailto:support@reputationforce.com" class="btn btn-secondary">Contact Support</a>
+        </div>
+
+        <div class="session-info" style="display: none !important;">
+            <strong>Session ID:</strong> <span id="sessionIdFull">Loading...</span>
+        </div>
+    </div>
+
+    <script>
+        console.log('🚀 Success page loaded');
+        
+        // Получаем session_id из URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const sessionId = urlParams.get('session_id');
+        
+        console.log('🔍 Session ID from URL:', sessionId);
+
+        // Отображаем информацию о платеже
+        if (sessionId) {
+            document.getElementById('sessionId').textContent = sessionId.substring(0, 20) + '...';
+            document.getElementById('sessionIdFull').textContent = sessionId;
+        } else {
+            document.getElementById('sessionId').textContent = 'Not available';
+            document.getElementById('sessionIdFull').textContent = 'Not available';
+        }
+
+        // Устанавливаем текущую дату
+        const now = new Date();
+        const dateString = now.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+        document.getElementById('paymentDate').textContent = dateString;
+
+        // ГЛАВНАЯ ФУНКЦИЯ: Отправка заказа в Telegram
+        async function sendOrderToTelegram() {
+            if (!sessionId) {
+                console.error('❌ No session ID found');
+                updateStatus('❌ Error: No session ID found', 'error');
+                return;
+            }
+
+            try {
+                // Получаем данные корзины из sessionStorage
+                const cartData = sessionStorage.getItem('pre_checkout_cart');
+                console.log('🛒 Cart data from sessionStorage:', cartData);
+                
+                if (!cartData) {
+                    throw new Error('No cart data found in sessionStorage');
+                }
+
+                const parsedCart = JSON.parse(cartData);
+                console.log('📋 Parsed cart:', parsedCart);
+
+                if (parsedCart.length === 0) {
+                    throw new Error('Cart is empty');
+                }
+
+                // Вычисляем общую сумму
+                const totalAmount = parsedCart.reduce((sum, item) => sum + (item.price * item.quantity * 100), 0);
+                
+                // Подготавливаем данные для отправки в Telegram
+                const orderData = {
+                    session_id: sessionId,
+                    payment_intent: sessionId,
+                    amount_total: totalAmount,
+                    currency: 'AUD',
+                    customer_email: '', // Будет заполнено если есть
+                    customer_name: '', // Будет заполнено если есть
+                    items: parsedCart.map(item => ({
+                        id: item.id,
+                        name: item.name,
+                        price: item.price,
+                        quantity: item.quantity,
+                        productData: item.productData || {}
+                    }))
+                };
+
+                console.log('📤 Sending order data to Telegram:', orderData);
+                updateStatus('📤 Sending order to our team...', 'processing');
+
+                // Отправляем заказ в Telegram
+                const response = await fetch('./telegram-order.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(orderData)
+                });
+
+                console.log('📡 Response status:', response.status);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                console.log('📥 Telegram response:', result);
+
+                if (result.ok) {
+                    // Успешно отправили заказ в Telegram
+                    console.log('✅ Order sent to Telegram successfully');
+                    updateStatus('✅ Order sent successfully!', 'success');
+                    
+                    // Очищаем данные корзины после успешной отправки
+                    sessionStorage.removeItem('pre_checkout_cart');
+                    sessionStorage.removeItem('stripe_session_id');
+                    sessionStorage.removeItem('checkout_timestamp');
+                    localStorage.removeItem('reputationforce_cart');
+                    
+                    console.log('🧹 Cart data cleared');
+                    
+                } else {
+                    throw new Error(result.error || 'Failed to process order');
+                }
+
+            } catch (error) {
+                console.error('❌ Error sending order:', error);
+                updateStatus('⚠️ Order received, will be processed manually', 'warning');
+                
+                // Не очищаем корзину при ошибке, чтобы можно было повторить попытку
+            }
+        }
+
+        // Функция обновления статуса
+        function updateStatus(message, type = 'processing') {
+            const statusElement = document.getElementById('statusMessage');
+            const spinnerElement = document.getElementById('loadingSpinner');
+            const processingContainer = document.getElementById('processingStatus');
+            
+            statusElement.textContent = message;
+            
+            if (type === 'success') {
+                spinnerElement.style.display = 'none';
+                processingContainer.style.background = 'rgba(76, 175, 80, 0.1)';
+                processingContainer.style.borderColor = 'rgba(76, 175, 80, 0.3)';
+                processingContainer.querySelector('h4').style.color = '#4CAF50';
+                processingContainer.querySelector('h4').innerHTML = '✅ Order Processed!';
+            } else if (type === 'error') {
+                spinnerElement.style.display = 'none';
+                processingContainer.style.background = 'rgba(244, 67, 54, 0.1)';
+                processingContainer.style.borderColor = 'rgba(244, 67, 54, 0.3)';
+                processingContainer.querySelector('h4').style.color = '#f44336';
+                processingContainer.querySelector('h4').innerHTML = '❌ Error';
+            } else if (type === 'warning') {
+                spinnerElement.style.display = 'none';
+                processingContainer.style.background = 'rgba(255, 152, 0, 0.1)';
+                processingContainer.style.borderColor = 'rgba(255, 152, 0, 0.3)';
+                processingContainer.querySelector('h4').style.color = '#FF9800';
+                processingContainer.querySelector('h4').innerHTML = '⚠️ Notice';
+            }
+        }
+
+        // Запускаем отправку заказа через 2 секунды после загрузки страницы
+        setTimeout(() => {
+            console.log('⏰ Starting order processing...');
+            sendOrderToTelegram();
+        }, 1000);
+
+        // Отправляем событие для аналитики (если используется)
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'purchase', {
+                'transaction_id': sessionId,
+                'value': sessionStorage.getItem('last_total_amount') || 0,
+                'currency': 'AUD'
+            });
+        }
+
+        // Логируем успешную оплату
+        console.log('🎉 Payment completed successfully!');
+        console.log('Session ID:', sessionId);
+        console.log('Timestamp:', new Date().toISOString());
+    </script>
+</body>
+</html>

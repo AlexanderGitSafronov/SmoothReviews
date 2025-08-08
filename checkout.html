@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - 5-Stars Reviews Service</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="cart.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="shortcut icon"
+      href="./assets/images/logo.png"
+      type="image/x-icon"
+    />
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <style>
+      /* Checkout page styles */
+      .checkout-page-main {
+        min-height: 100vh;
+        padding: 140px 0 100px;
+        position: relative;
+      }
+
+      .checkout-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: start;
+      }
+
+      .checkout-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #fff;
+        text-align: center;
+        margin-bottom: 50px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientText 3s ease infinite;
+      }
+
+      @keyframes gradientText {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      /* Order Summary */
+      .order-summary {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .order-summary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.1),
+          rgba(118, 75, 162, 0.1)
+        );
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      .order-summary-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .order-summary h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 25px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .order-item {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .order-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .order-item-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .order-item-price {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .order-item-details {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.5;
+      }
+
+      .order-total {
+        background: rgba(102, 126, 234, 0.2);
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 20px;
+        border: 1px solid rgba(102, 126, 234, 0.3);
+      }
+
+      .order-total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .order-total-row:last-child {
+        margin-bottom: 0;
+        font-size: 1.3rem;
+        font-weight: 700;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      /* Payment Form */
+      .payment-form {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .payment-form::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(118, 75, 162, 0.1),
+          rgba(102, 126, 234, 0.1)
+        );
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      .payment-form-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .payment-form h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 25px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        color: #fff;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+      }
+
+      .form-group input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        padding: 12px 15px;
+        color: #fff;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+      }
+
+      .form-group input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: rgba(102, 126, 234, 0.5);
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 15px rgba(102, 126, 234, 0.2);
+      }
+
+      /* Stripe Elements styling */
+      .StripeElement {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        padding: 12px 15px;
+        color: #fff;
+        transition: all 0.3s ease;
+      }
+
+      .StripeElement:focus {
+        border-color: rgba(102, 126, 234, 0.5);
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 15px rgba(102, 126, 234, 0.2);
+      }
+
+      .StripeElement--invalid {
+        border-color: #ff6b6b;
+      }
+
+      .payment-button {
+        width: 100%;
+        background: linear-gradient(45deg, #4285f4, #1976d2);
+        color: white;
+        border: none;
+        padding: 18px 30px;
+        border-radius: 25px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(66, 133, 244, 0.4);
+        margin-top: 20px;
+      }
+
+      .payment-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(66, 133, 244, 0.5);
+        background: linear-gradient(45deg, #5a95f5, #1e88e5);
+      }
+
+      .payment-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .error-message {
+        color: #ff6b6b;
+        font-size: 0.9rem;
+        margin-top: 10px;
+        padding: 10px;
+        background: rgba(255, 107, 107, 0.1);
+        border-radius: 8px;
+        border: 1px solid rgba(255, 107, 107, 0.3);
+      }
+
+      .loading-spinner {
+        display: none;
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+        margin-right: 10px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .checkout-container {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        .checkout-title {
+          font-size: 2.5rem;
+        }
+
+        .order-summary,
+        .payment-form {
+          padding: 20px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .checkout-title {
+          font-size: 2rem;
+        }
+
+        .order-item-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <nav class="nav">
+        <div class="nav-logo">
+          <a href="/"><img src="./assets/images/logo.png" alt="Logo" /></a>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+          <li><a href="./about.html">About Us</a></li>
+        </ul>
+        <div class="nav-right">
+          <div class="nav-cart" id="cartToggle">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="40"
+              height="40"
+              fill="none"
+              viewBox="0 0 40 40"
+              class="Cart_cart__open-icon___0nCO stroke--white"
+            >
+              <path
+                d="M25.48 15.237H14.52c-.967 0-1.752.785-1.752 1.754v10.056c0 .968.785 1.753 1.753 1.753h10.958c.969 0 1.754-.785 1.754-1.753V16.99c0-.969-.785-1.754-1.754-1.754"
+              ></path>
+              <path
+                d="M22.209 11.853c.494.509.879 1.486.928 3.414-.547.008-.914.004-1.427 0-.421-.003-.94-.008-1.739-.008s-1.176.005-1.481.008c-.41.005-.69.008-1.685-.003.05-1.925.435-2.902.928-3.41.518-.534 1.252-.654 2.238-.654s1.72.12 2.238.653"
+              ></path>
+            </svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </div>
+          <div class="nav-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Checkout Content -->
+    <main class="checkout-page-main">
+      <div class="container">
+        <h1 class="checkout-title">Checkout</h1>
+
+        <div class="checkout-container">
+          <!-- Order Summary -->
+          <div class="order-summary">
+            <div class="order-summary-content">
+              <h3>Order Summary</h3>
+              <div id="orderItems">
+                <!-- Order items will be populated here -->
+              </div>
+              <div class="order-total">
+                <div class="order-total-row">
+                  <span>Subtotal:</span>
+                  <span id="subtotal">А$0</span>
+                </div>
+                <div class="order-total-row">
+                  <span>Total:</span>
+                  <span id="total">А$0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Form -->
+          <div class="payment-form">
+            <div class="payment-form-content">
+              <h3>Payment Information</h3>
+              <form id="payment-form">
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="your@email.com"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="card-element">Card Information</label>
+                  <div id="card-element">
+                    <!-- Stripe Elements will create form elements here -->
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="cardholder-name">Cardholder Name</label>
+                  <input
+                    type="text"
+                    id="cardholder-name"
+                    name="cardholder-name"
+                    placeholder="Full name on card"
+                    required
+                  />
+                </div>
+
+                <button type="submit" id="submit-button" class="payment-button">
+                  <div class="loading-spinner" id="loading-spinner"></div>
+                  <span id="button-text">Complete Payment</span>
+                </button>
+
+                <div
+                  id="error-message"
+                  class="error-message"
+                  style="display: none"
+                ></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="./cart.js"></script>
+
+    <script>
+      // Checkout page functionality
+      const STRIPE_PUBLISHABLE_KEY = "pk_test_your_publishable_key_here"; // Замените на ваш публичный ключ
+
+      let stripe, elements, cardElement;
+      let checkoutData = null;
+
+      document.addEventListener("DOMContentLoaded", function () {
+        initializeStripe();
+        loadCheckoutData();
+        populateOrderSummary();
+        setupFormSubmission();
+      });
+
+      function initializeStripe() {
+        // Инициализация Stripe
+        stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
+        elements = stripe.elements();
+
+        // Создание элемента карты
+        cardElement = elements.create("card", {
+          style: {
+            base: {
+              fontSize: "16px",
+              color: "#fff",
+              fontFamily: "Montserrat, sans-serif",
+              "::placeholder": {
+                color: "rgba(255, 255, 255, 0.5)",
+              },
+              backgroundColor: "transparent",
+            },
+            invalid: {
+              color: "#ff6b6b",
+              iconColor: "#ff6b6b",
+            },
+          },
+        });
+
+        cardElement.mount("#card-element");
+
+        // Обработка ошибок валидации карты
+        cardElement.on("change", function (event) {
+          const errorElement = document.getElementById("error-message");
+          if (event.error) {
+            showError(event.error.message);
+          } else {
+            hideError();
+          }
+        });
+      }
+
+      function loadCheckoutData() {
+        try {
+          const savedData = sessionStorage.getItem("checkout_data");
+          if (savedData) {
+            checkoutData = JSON.parse(savedData);
+            console.log("Loaded checkout data:", checkoutData);
+          } else {
+            // Редирект обратно в корзину если нет данных
+            window.location.href = "./cart-page.html";
+          }
+        } catch (error) {
+          console.error("Error loading checkout data:", error);
+          window.location.href = "./cart-page.html";
+        }
+      }
+
+      function populateOrderSummary() {
+        if (!checkoutData || !checkoutData.items) return;
+
+        const orderItemsContainer = document.getElementById("orderItems");
+        const subtotalElement = document.getElementById("subtotal");
+        const totalElement = document.getElementById("total");
+
+        let html = "";
+
+        checkoutData.items.forEach((item) => {
+          const productDetails = formatProductDetails(item);
+
+          html += `
+                    <div class="order-item">
+                        <div class="order-item-header">
+                            <div class="order-item-name">${item.name}</div>
+                            <div class="order-item-price">А$${item.total.toLocaleString()}</div>
+                        </div>
+                        ${
+                          productDetails
+                            ? `<div class="order-item-details">${productDetails}</div>`
+                            : ""
+                        }
+                    </div>
+                `;
+        });
+
+        orderItemsContainer.innerHTML = html;
+        subtotalElement.textContent = `А$${checkoutData.summary.totalAmount.toLocaleString()}`;
+        totalElement.textContent = `А$${checkoutData.summary.totalAmount.toLocaleString()}`;
+      }
+
+      function formatProductDetails(item) {
+        if (!item.productData) return "";
+
+        if (item.name.includes("Google 5-Star Reviews")) {
+          const data = item.productData;
+          if (data.selectedOption === "you-write") {
+            return `Google Maps: ${data.googleMapsLink || "Not provided"}
+Business: ${data.businessName || "Not provided"}
+Review Text: ${data.reviewText || "Not provided"}`;
+          } else {
+            return `Google Maps: ${data.googleMapsLink || "Not provided"}
+Business: ${data.businessName || "Not provided"}
+Service: Professional review will be written`;
+          }
+        } else if (item.name.includes("Remove Negative Reviews")) {
+          return `Review Link: ${
+            item.productData.reviewLink || "Not provided"
+          }`;
+        } else if (item.name.includes("1-Star Reviews For Competitors")) {
+          const data = item.productData;
+          if (data.selectedOption === "you-write") {
+            return `Competitor Google Maps: ${
+              data.googleMapsLink || "Not provided"
+            }
+Review Text: ${data.reviewText || "Not provided"}`;
+          } else {
+            return `Competitor Google Maps: ${
+              data.googleMapsLink || "Not provided"
+            }
+Service: Negative review will be written by experts`;
+          }
+        } else if (item.name.includes("Delete Google Business")) {
+          return `Business Link: ${
+            item.productData.businessLink || "Not provided"
+          }`;
+        } else if (item.name.includes("Trustpilot 5-Star Reviews")) {
+          const data = item.productData;
+          if (data.selectedOption === "you-write") {
+            return `Website: ${data.websiteAddress || "Not provided"}
+Business: ${data.businessName || "Not provided"}
+Review Text: ${data.reviewText || "Not provided"}`;
+          } else {
+            return `Website: ${data.websiteAddress || "Not provided"}
+Business: ${data.businessName || "Not provided"}
+Service: Professional Trustpilot review will be written`;
+          }
+        }
+
+        return "";
+      }
+
+      function setupFormSubmission() {
+        const form = document.getElementById("payment-form");
+        form.addEventListener("submit", handleFormSubmission);
+      }
+
+      async function handleFormSubmission(event) {
+        event.preventDefault();
+
+        if (!checkoutData) {
+          showError("Checkout data not found. Please try again.");
+          return;
+        }
+
+        setLoading(true);
+
+        const email = document.getElementById("email").value;
+        const cardholderName = document.getElementById("cardholder-name").value;
+
+        try {
+          // Создание PaymentIntent на сервере
+          const response = await fetch("/api/create-payment-intent", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              amount: checkoutData.summary.totalAmount * 100, // В копейках
+              currency: "uah",
+              metadata: {
+                order_id: checkoutData.timestamp,
+                customer_email: email,
+                items_count: checkoutData.summary.totalItems,
+              },
+              items: checkoutData.items,
+            }),
+          });
+
+          const { clientSecret, error } = await response.json();
+
+          if (error) {
+            throw new Error(error);
+          }
+
+          // Подтверждение платежа
+          const { error: stripeError, paymentIntent } =
+            await stripe.confirmCardPayment(clientSecret, {
+              payment_method: {
+                card: cardElement,
+                billing_details: {
+                  name: cardholderName,
+                  email: email,
+                },
+              },
+            });
+
+          if (stripeError) {
+            throw new Error(stripeError.message);
+          }
+
+          if (paymentIntent.status === "succeeded") {
+            // Очистка корзины и редирект на страницу успеха
+            sessionStorage.removeItem("checkout_data");
+            if (window.globalCart) {
+              window.globalCart.clearCart();
+            }
+
+            // Сохраняем данные о платеже для страницы успеха
+            sessionStorage.setItem(
+              "payment_success",
+              JSON.stringify({
+                paymentIntentId: paymentIntent.id,
+                amount: checkoutData.summary.totalAmount,
+                email: email,
+                timestamp: new Date().toISOString(),
+              })
+            );
+
+            window.location.href = "./success.html";
+          }
+        } catch (error) {
+          console.error("Payment error:", error);
+          showError(
+            error.message ||
+              "An error occurred during payment. Please try again."
+          );
+        }
+
+        setLoading(false);
+      }
+
+      function setLoading(isLoading) {
+        const submitButton = document.getElementById("submit-button");
+        const loadingSpinner = document.getElementById("loading-spinner");
+        const buttonText = document.getElementById("button-text");
+
+        if (isLoading) {
+          submitButton.disabled = true;
+          loadingSpinner.style.display = "inline-block";
+          buttonText.textContent = "Processing...";
+        } else {
+          submitButton.disabled = false;
+          loadingSpinner.style.display = "none";
+          buttonText.textContent = "Complete Payment";
+        }
+      }
+
+      function showError(message) {
+        const errorElement = document.getElementById("error-message");
+        errorElement.textContent = message;
+        errorElement.style.display = "block";
+      }
+
+      function hideError() {
+        const errorElement = document.getElementById("error-message");
+        errorElement.style.display = "none";
+      }
+
+      // Для демонстрации - заглушка для создания PaymentIntent
+      // В продакшене это должно быть на вашем сервере
+      if (!window.fetch.originalFetch) {
+        window.fetch.originalFetch = window.fetch;
+        window.fetch = function (url, options) {
+          if (url === "/api/create-payment-intent") {
+            // Заглушка - в реальности это должен быть ваш сервер
+            console.warn(
+              "Demo mode: Replace this with your actual server endpoint"
+            );
+            return Promise.resolve({
+              json: () =>
+                Promise.resolve({
+                  clientSecret:
+                    "pi_demo_client_secret_" + Math.random().toString(36),
+                  error: null,
+                }),
+            });
+          }
+          return window.fetch.originalFetch(url, options);
+        };
+      }
+    </script>
+  </body>
+</html>

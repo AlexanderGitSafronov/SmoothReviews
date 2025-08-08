@@ -1,0 +1,44 @@
+User-agent: *
+Allow: /
+
+# Main pages
+Allow: /index.html
+Allow: /contact.html
+Allow: /about.html
+
+# Service pages
+Allow: /google-review.html
+Allow: /remove-negative-review.html
+Allow: /competitor-reviews.html
+Allow: /delete-business.html
+Allow: /trustpilot-reviews.html
+
+# Legal pages
+Allow: /terms.html
+Allow: /privacy.html
+Allow: /refund.html
+
+# Assets
+Allow: /assets/
+Allow: /style.css
+Allow: /cart.css
+Allow: /cart.js
+Allow: /index.js
+
+# Disallow sensitive or unnecessary files
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.json$
+Disallow: /error/
+Disallow: /temp/
+Disallow: /backup/
+
+# Allow crawling of important files
+Allow: /site.webmanifest
+Allow: /sitemap.xml
+
+# Crawl delay (optional - adjust based on server capacity)
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://www.smooth-reviews.com/sitemap.xml
